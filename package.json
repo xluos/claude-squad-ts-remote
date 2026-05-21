@@ -1,0 +1,43 @@
+{
+  "name": "claude-squad-ts-remote",
+  "version": "0.1.0",
+  "description": "Bridge claude-squad-ts tmux sessions to the agent-remote-daemon: mirror a local TUI session so it shows up live in a Feishu / chat front-end while you're away from your laptop.",
+  "type": "module",
+  "bin": {
+    "cs-remote": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsc",
+    "check": "tsc --noEmit",
+    "start": "bun run src/index.ts",
+    "dev": "bun run --watch src/index.ts"
+  },
+  "keywords": [
+    "claude-squad",
+    "claude-code",
+    "codex",
+    "tmux",
+    "mirror",
+    "feishu",
+    "agent"
+  ],
+  "license": "MIT",
+  "author": "xluos",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xluos/claude-squad-ts-remote.git"
+  },
+  "homepage": "https://github.com/xluos/claude-squad-ts-remote#readme",
+  "dependencies": {
+    "@agent-remote/sdk": "file:../agent-remote-sdk"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "@types/node": "^22.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
