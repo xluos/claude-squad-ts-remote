@@ -1,6 +1,19 @@
-# claude-squad-ts-remote
+# claude-squad-ts-remote · ARCHIVED
 
-Bridge a [claude-squad-ts](https://github.com/xluos/claude-squad-ts) tmux session to the [agent-remote-daemon](https://github.com/xluos/agent-remote-daemon) so it can be observed and driven from any consumer of the daemon's snapshot stream — Feishu cards, custom dashboards, mobile dashboards, anything that reads ClaudeWindow snapshots.
+> ⚠️ **This project is archived.** It has been superseded by a simpler approach: the **program-replacement mode** in [`agent-remote-core`](https://github.com/xluos/agent-remote-core).
+>
+> Instead of running a separate mirror daemon (what this CLI did), you configure claude-squad-ts to use `agent-remote-core serve --foreground` as its program. The daemon runs inside claude-squad's own tmux pane, with PTY bytes piped to both pyte (for snapshot publishing) and stdout (for claude-squad's preview tab). Same end result, fewer moving parts.
+>
+> ```bash
+> # claude-squad's config (~/.claude-squad/config.json):
+> "default_program": "agent-remote-core serve --foreground"
+> ```
+>
+> The `cs-remote mirror` workflow this repo provided no longer has a reason to exist — the bridge is now zero-cost. The code below is kept for reference only.
+
+---
+
+Bridge a [claude-squad-ts](https://github.com/xluos/claude-squad-ts) tmux session to the [agent-remote-core](https://github.com/xluos/agent-remote-core) so it can be observed and driven from any consumer of the daemon's snapshot stream — Feishu cards, custom dashboards, mobile dashboards, anything that reads ClaudeWindow snapshots.
 
 ## What it solves
 
@@ -19,7 +32,7 @@ Zero modification to claude-squad. Pure observer + writer; the source session ke
    tmux pipe-pane -o             │ tmux send-keys
             ▼                    │
    ┌──────────────────────────────────────┐
-   │ agent-remote-daemon (mirror mode)     │
+   │ agent-remote-core (mirror mode)     │
    │   parses byte stream → ClaudeWindow   │
    └──────────────────────────────────────┘
             │
@@ -34,7 +47,7 @@ Zero modification to claude-squad. Pure observer + writer; the source session ke
 
 ```bash
 # Daemon
-pip install agent-remote-daemon
+pip install agent-remote-core
 
 # This CLI
 bun add -g claude-squad-ts-remote
@@ -62,7 +75,7 @@ cs-remote send claudesquad_a1b2c3 "look at the diff"
 cs-remote stop claudesquad_a1b2c3
 ```
 
-Now any consumer talking to `agent-remote-daemon` (e.g. a Feishu bridge subscribed to the daemon's mq files) will see the mirror as just another active session.
+Now any consumer talking to `agent-remote-core` (e.g. a Feishu bridge subscribed to the daemon's mq files) will see the mirror as just another active session.
 
 ## CLI reference
 
